@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#17232b" />
+    <title>SKYLINE — The City That Builds Itself</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23172630'/%3E%3Cpath d='M5 24V14L11 11V24M14 24V8L20 5V24M23 13L27 15V24' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="src/screen.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <canvas
+        id="city"
+        aria-label="SKYLINE live construction camera. Drag to look around, scroll to zoom, or select a site."
+      ></canvas>
+      <canvas id="weatherFx" aria-hidden="true"></canvas>
+      <div id="waiting"><i></i><span>Preparing the skyline</span></div>
+    </main>
+    <div id="overlay">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 38 34" fill="none" aria-hidden="true">
+            <path
+              d="M2 31V15L10 11V31M14 31V6L23 2V31M27 31V12L35 16V31"
+              stroke="currentColor"
+              stroke-width="2.65"
+              stroke-linejoin="miter"
+            />
+          </svg>
+          <h1>SKYLINE</h1>
+          <span class="live" id="live">LIVE</span>
+        </div>
+        <button id="clock" data-open="time" aria-label="Time and weather">
+          <span id="weatherIcon"></span><time id="timeText">16:01:48</time><span id="day">DAY 01</span>
+        </button>
+      </header>
+      <aside id="panel" class="glass" hidden aria-label="Camera panel"></aside>
+      <div id="pop" class="glass" hidden></div>
+      <nav class="glass" aria-label="Camera controls">
+        <div class="cluster playback">
+          <button id="pause" class="main" aria-label="Pause" data-icon="pause"></button>
+          <button id="speed" data-open="speed" aria-label="Simulation speed">
+            <span id="speedText">60×</span><i data-icon="up"></i>
+          </button>
+        </div>
+        <b></b>
+        <div class="cluster cameras">
+          <button id="mode" data-open="mode" aria-label="Camera mode">
+            <i data-icon="camera"></i><span id="modeText">Slow orbit</span><i data-icon="up"></i>
+          </button>
+          <button id="sites" data-open="sites" aria-label="Active projects" data-icon="focus"></button>
+        </div>
+        <b></b>
+        <div class="cluster zoom">
+          <button id="out" aria-label="Zoom out" data-icon="minus"></button>
+          <input id="zoom" aria-label="Optical zoom" type="range" min="0" max="1000" value="0" />
+          <button id="in" aria-label="Zoom in" data-icon="plus"></button>
+          <button id="factor" aria-label="Reset zoom">1.0×</button>
+        </div>
+        <b></b>
+        <div class="cluster extras">
+          <button id="sound" aria-label="Enable sound" data-icon="mute"></button>
+          <button id="settings" data-open="settings" aria-label="Settings" data-icon="settings"></button>
+          <button id="full" aria-label="Fullscreen" data-icon="expand"></button>
+        </div>
+      </nav>
+    </div>
+    <div role="status" id="toast" hidden></div>
+    <input hidden type="file" id="import" accept="application/json,.json" />
+    <script src="src/geometry.js"></script>
+    <script src="src/textures.js"></script>
+    <script src="src/shading.js"></script>
+    <script src="src/renderer.js"></script>
+    <script src="src/world.js"></script>
+    <script src="src/models.js"></script>
+    <script src="src/city.js"></script>
+    <script src="src/build.js"></script>
+    <script src="src/storage.js"></script>
+    <script src="src/sound.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
